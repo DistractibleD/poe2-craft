@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PoE2 Craft Helper</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>PoE2 Craft Helper</h1>
+  <p class="sub">Every mod an item base can roll, with all tiers. Data from Path of Building (<span id="ver">…</span>).</p>
+</header>
+
+<main>
+  <section class="controls">
+    <label>Item type
+      <select id="kind"></select>
+    </label>
+    <label>Base
+      <select id="base"></select>
+    </label>
+    <label>Item level
+      <input id="ilvl" type="number" min="1" max="100" placeholder="any">
+    </label>
+    <label class="grow">Find a mod (add a number to find its tier, e.g. <i>life 150</i>)
+      <input id="q" type="search" placeholder="search mod text…" autocomplete="off">
+    </label>
+  </section>
+
+  <section class="controls toggles">
+    <span>Show:</span>
+    <label><input type="checkbox" data-src="normal" checked> Normal</label>
+    <label><input type="checkbox" data-src="desecrated" checked> Desecrated</label>
+    <label><input type="checkbox" data-src="corrupted"> Corrupted</label>
+    <span class="sep"></span>
+    <label>Tier numbers
+      <select id="tierOrder">
+        <option value="best">T1 = best tier</option>
+        <option value="low">T1 = lowest tier</option>
+      </select>
+    </label>
+  </section>
+
+  <details id="pasteBox">
+    <summary>Paste an item from the game (hover it, press Ctrl+C, paste here)</summary>
+    <textarea id="paste" rows="8" placeholder="Item Class: Helmets&#10;Rarity: Rare&#10;..."></textarea>
+    <div id="pasteResult"></div>
+  </details>
+
+  <div id="summary"></div>
+  <div class="cols">
+    <section><h2>Prefixes</h2><div id="prefix"></div></section>
+    <section><h2>Suffixes</h2><div id="suffix"></div></section>
+  </div>
+  <section id="otherWrap" hidden><h2>Corrupted (implicit)</h2><div id="other"></div></section>
+</main>
+
+<footer>
+  <p><b>Desecrated</b> lists the mods that only come from desecration (Abyss lords Ulaman, Amanamu, Kurgal and the generic
+  desecrated mods). A desecrated reveal can also offer mods from the normal list.
+  Greyed tiers need a higher item level than you entered.
+  The game's own tier numbers: check one item with Alt held and pick the matching "Tier numbers" option.</p>
+  <p>Fan-made tool, not affiliated with Grinding Gear Games. Item data © Grinding Gear Games, exported by
+  <a href="https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2">Path of Building Community (PoE2)</a>.
+  Updated <span id="gen">…</span>.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
